@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist Cero Jugado</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS del formato PDF/JPG -->
+    <link rel="stylesheet" href="reporte.css">
+</head>
+
+<body class="p-3">
+
+    <div class="container">
+
+        <h2 class="text-center mb-4">Checklist Cero Jugado</h2>
+
+        <!-- ========== FORMULARIO PRINCIPAL ========== -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">Datos Generales</div>
+            <div class="card-body">
+
+                <form id="supervision-form">
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>Folio</label>
+                            <input id="folio" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label>Licencia</label>
+                            <input id="licencia" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label>Sala</label>
+                            <input id="sala" class="form-control" required>
+                        </div>
+                      
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- ========== CHECKLIST ========== -->
+        <div class="card mb-4">
+            <div class="card-header bg-secondary text-white">Checklist</div>
+
+            <div class="card-body">
+                <form id="checklist-form" class="row">
+
+                    <div class="col-md-4 mb-3">
+                        <label>Zona donde se encuentra la Terminal</label>
+                        <select id="zonaterminal" data-id="zonaterminal"class="form-control">
+                                <option value="">Seleccione</option>
+                                <option>No Fumar</option>
+                                <option>Fumar</option>
+                                <option>VIP</option>
+                            </select>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <label>Revisión de botones</label>
+                        <select data-id="alineacion-terminales"class="form-control turno">
+                                <option value="">Seleccione</option>
+                                <option>OK</option>
+                                <option>Detalles</option>
+                            </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Revisión touch</label>
+                        <select data-id="limpieza-muebles" class="form-control turno">
+                                <option value="">Seleccione</option>
+                                <option>OK</option>
+                                <option>Detalles</option>
+                            </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Histórico de jugadas, pagos y AFT (Colocar por lo menos 2 pantallas)</label>
+                        <select data-id="revision-touch-audio" class="form-control turno">
+                                <option value="">Seleccione</option>
+                                <option>OK</option>
+                                <option>Detalles</option>
+                            </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Revisión de licencia (prefijo y serie)</label>
+                        <select data-id="limpieza-botoneras" class="form-control turno">
+                                <option value="">Seleccione</option>
+                                <option>OK</option>
+                                <option>Detalles</option>
+                            </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Sistema de pago</label>
+                        <select data-id="revision-degradacion-leds" class="form-control turno">
+                                <option value="">Seleccione</option>
+                                <option>OK</option>
+                                <option>Detalles</option>
+                            </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Revisión de switch (isla)</label>
+                        <select data-id="revision-detalles-esteticos" class="form-control turno">
+                                <option value="">Seleccione</option>
+                                <option>OK</option>
+                                <option>Detalles</option>
+                            </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Operativa/Inoperativa</label>
+                        <select data-id="revision-placas" class="form-control turno">
+                                <option value="">Seleccione</option>
+                                <option>Operativa</option>
+                                <option>Inoperativa</option>
+                            </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Refacción</label>
+                        <select data-id="revision-estructuras" class="form-control turno">
+                                <option value="">Seleccione</option>
+                                <option>Aplica</option>
+                                <option>No Aplica</option>
+                            </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Folio relacionado (Describir)</label>
+                        <select data-id="alineacion-pantallas" class="form-control turno">
+                                <option value="">Seleccione</option>
+                                <option>Aplica</option>
+                                <option>No Aplica</option>
+                            </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Observaciones</label>
+                        <textarea id="observaciones" name="observaciones" data-id="cinta-gaffer" class="form-control" rows="3" required ></textarea>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Nombre del Técnico</label>
+                        <input id="tecnico" class="form-control" required>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- ========== BOTONES ========== -->
+        <div class="text-center mb-5">
+            <button id="btn-pdf" class="btn btn-danger">Generar PDF</button>
+            <button id="btn-jpg" class="btn btn-warning">Generar JPG</button>
+            <button id="btn-txt" type="button">Generar TXT</button>
+        </div>
+
+    </div>
+
+    <!-- ========= REPORTE OCULTO (PDF/JPG) ========= -->
+    <div id="reporte-checklist"></div>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- html2canvas + jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Tu script -->
+    <script src="script.js"></script>
+
+</body>
+<script>
+let formularioModificado = false;
+
+document.querySelectorAll("input, textarea, select").forEach(element => {
+    element.addEventListener("change", () => {
+        formularioModificado = true;
+    });
+});
+
+window.addEventListener("beforeunload", function (e) {
+    if (formularioModificado) {
+        e.preventDefault();
+        e.returnValue = "";
+    }
+});
+</script>
+</html>
